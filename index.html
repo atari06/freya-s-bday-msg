@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Freya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fce7f0;
+      background-image: 
+        linear-gradient(#f9d6e5 1px, transparent 1px),
+        linear-gradient(90deg, #f9d6e5 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: #4a1c2f;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Marquee */
+    .marquee {
+      background: #9b1b4a;
+      color: white;
+      padding: 10px 0;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-content {
+      display: inline-block;
+      animation: marquee 25s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .header .small {
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #c45d7c;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 3.6rem);
+      color: #9b1b4a;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .header .subtitle {
+      font-size: 1.1rem;
+      color: #b04a6e;
+    }
+
+    /* Card */
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 36px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 30px rgba(155, 27, 74, 0.08);
+      border: 1px solid #f3c1d4;
+    }
+
+    .card p {
+      font-size: 1.05rem;
+      color: #5a2a3f;
+      margin-bottom: 16px;
+    }
+
+    .card .ending {
+      margin-top: 28px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #9b1b4a;
+      font-style: italic;
+    }
+
+    /* Photos */
+    .photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .photo-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #f3c1d4;
+      box-shadow: 0 6px 20px rgba(155, 27, 74, 0.08);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(155, 27, 74, 0.15);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-card .caption {
+      padding: 12px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #9b1b4a;
+      font-weight: 500;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: #9b1b4a;
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn:hover {
+      background: #7d153b;
+      transform: translateY(-2px);
+    }
+
+    /* Special section */
+    .section-title {
+      text-align: center;
+      font-size: 0.8rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #c45d7c;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .special-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .special-btn {
+      background: white;
+      border: 1.5px solid #f0b8cc;
+      color: #6b2a45;
+      padding: 18px 22px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .special-btn:hover {
+      border-color: #9b1b4a;
+      background: #fff5f8;
+      transform: translateX(4px);
+    }
+
+    /* Music Player */
+    .music-player {
+      background: white;
+      border-radius: 20px;
+      padding: 22px 24px;
+      border: 1px solid #f3c1d4;
+      box-shadow: 0 8px 30px rgba(155, 27, 74, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .play-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #9b1b4a;
+      border: none;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .music-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .music-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #9b1b4a;
+      margin-bottom: 4px;
+    }
+
+    .music-artist {
+      font-size: 0.8rem;
+      color: #c45d7c;
+      margin-bottom: 8px;
+    }
+
+    .progress-container {
+      width: 100%;
+      height: 5px;
+      background: #f8d6e5;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #9b1b4a;
+      border-radius: 10px;
+      width: 0%;
+    }
+
+    .time {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: #c45d7c;
+      margin-top: 5px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 10, 25, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      padding: 20px;
+    }
+
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: white;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: #9b1b4a;
+    }
+
+    /* Popup */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(80, 20, 45, 0.4);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease;
+      padding: 20px;
+    }
+
+    .overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .popup {
+      background: white;
+      border-radius: 20px;
+      padding: 36px 28px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(155, 27, 74, 0.15);
+    }
+
+    .popup p {
+      font-size: 1.1rem;
+      color: #5a2a3f;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .popup button {
+      background: #9b1b4a;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: 100px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Marquee -->
+  <div class="marquee">
+    <div class="marquee-content">
+      WELCOME ✦ HAPPY BIRTHDAY FREYA ✦ MADE WITH LOVE ✦ YOU ARE MY FAVORITE PERSON ✦ WELCOME ✦ HAPPY BIRTHDAY FREYA ✦ MADE WITH LOVE ✦ YOU ARE MY FAVORITE PERSON ✦
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <p class="small">For you</p>
+      <h1>Happy Birthday<br>Freya</h1>
+      <p class="subtitle">my favorite person</p>
+    </div>
+
+    <!-- Photos -->
+    <div class="photos">
+      <div class="photo-card" onclick="openLightbox('photo1.jpg')">
+        <img src="photo1.jpg" alt="Us at Dino Park">
+        <div class="caption">One of my favorite days</div>
+      </div>
+      <div class="photo-card" onclick="openLightbox('photo2.jpg')">
+        <img src="photo2.jpg" alt="Us">
+        <div class="caption">My favorite face</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <p>Freya,</p>
+      <p>Happy birthday. I hope today feels extraordinary. Thank you for the way you show up every single day, braver than you give yourself credit for. Just know that your hard work will eventually pay off — you’re doing great and I love you for that. I will always admire your strength and perseverance no matter what, and know that you inspire me to do the same.</p>
+      <p>I can’t imagine a world without you. Being near you feels like a song I never want to skip. I want us to keep growing together and keep our spark as the years go on. After all these years my heart still beats for you. You’ll forever be my soulmate.</p>
+      <p class="ending">I love you.<br>Here’s to another year of you.</p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="launchConfetti()">Surprise ✨</button>
+    </div>
+
+    <p class="section-title">Things I love about you</p>
+    <div class="special-list">
+      <button class="special-btn" onclick="showMessage('laugh')">
+        <span>☺️</span> Your laugh
+      </button>
+      <button class="special-btn" onclick="showMessage('kindness')">
+        <span>♡</span> Your kindness
+      </button>
+      <button class="special-btn" onclick="showMessage('eyes')">
+        <span>✦</span> Your pretty eyes
+      </button>
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+      <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+      <div class="music-info">
+        <div class="music-title">For Freya</div>
+        <div class="music-artist">A soft song for you</div>
+        <div class="progress-container" onclick="setProgress(event)">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="time">
+          <span id="currentTime">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="metadata"></audio>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <img id="lightbox-img" src="" alt="Photo">
+  </div>
+
+  <!-- Message Popup -->
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <p id="popupText"></p>
+      <button onclick="closePopup()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const messages = {
+      laugh: "Your laugh is one of my favorite sounds in the world. It softens everything and somehow makes ordinary moments feel lighter. I could listen to it forever.",
+      kindness: "Your kindness makes people feel safe. The way you care so naturally and quietly is rare — and it’s one of the things I love most about you.",
+      eyes: "Your eyes hold so much warmth. Every time I look into them, the rest of the world fades and I just feel home."
+    };
+
+    function showMessage(type) {
+      document.getElementById('popupText').textContent = messages[type];
+      document.getElementById('overlay').classList.add('active');
+    }
+
+    function closePopup() {
+      document.getElementById('overlay').classList.remove('active');
+    }
+
+    document.getElementById('overlay').addEventListener('click', function(e) {
+      if (e.target === this) closePopup();
+    });
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    function launchConfetti() {
+      const colors = ['#9b1b4a', '#e07a9a', '#f8c4d8', '#c45d7c', '#ffffff'];
+      for (let i = 0; i < 90; i++) {
+        const el = document.createElement('div');
+        el.classList.add('confetti');
+        el.style.cssText = `
+          position: fixed;
+          width: 8px;
+          height: 8px;
+          top: -20px;
+          left: ${Math.random() * 100}vw;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          border-radius: 2px;
+          z-index: 999;
+          animation: fall ${Math.random() * 2.5 + 2}s linear forwards;
+        `;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 5000);
+      }
+    }
+
+    // Add confetti animation
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fall {
+        to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Music Player
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const progressBar = document.getElementById('progressBar');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationEl = document.getElementById('duration');
+
+    function togglePlay() {
+      if (audio.paused) {
+        audio.play();
+        playBtn.textContent = '❚❚';
+      } else {
+        audio.pause();
+        playBtn.textContent = '▶';
+      }
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      const progress = (audio.currentTime / audio.duration) * 100;
+      progressBar.style.width = progress + '%';
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      durationEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('ended', () => {
+      playBtn.textContent = '▶';
+      progressBar.style.width = '0%';
+    });
+
+    function setProgress(e) {
+      const width = e.currentTarget.clientWidth;
+      const clickX = e.offsetX;
+      audio.currentTime = (clickX / width) * audio.duration;
+    }
+
+    function formatTime(seconds) {
+      const min = Math.floor(seconds / 60);
+      const sec = Math.floor(seconds % 60);
+      return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+    }
+  </script>
+</body>
+</html>
